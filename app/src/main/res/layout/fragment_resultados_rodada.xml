@@ -1,0 +1,67 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1C1C1E"
+    android:fillViewport="true"
+    android:padding="16dp"
+    tools:context=".tela.ResultadosRodadaFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textTituloResultados"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Resultados da Rodada"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textRodadaInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:textColor="#E0E0E0"
+            android:textSize="16sp"
+            tools:text="Resultados da Rodada 1" />
+
+        <TextView
+            android:id="@+id/textMortosNaRodada"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textColor="#FFB3B3"
+            android:textSize="16sp"
+            tools:text="Expulso na votação: Ninguém" />
+
+        <TextView
+            android:id="@+id/textVidenteInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:textColor="#81C784"
+            android:textSize="16sp"
+            android:textStyle="italic"
+            android:visibility="gone"
+            tools:text="Sua investigação revelou: JogadorX é Assassino."
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/textStatusProximaFase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Aguarde a próxima fase..."
+            android:textColor="#FFEB3B"
+            android:textSize="18sp"
+            android:textStyle="italic"/>
+
+    </LinearLayout>
+</ScrollView>

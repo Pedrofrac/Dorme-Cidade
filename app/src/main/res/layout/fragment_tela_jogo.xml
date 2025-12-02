@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <!-- Variáveis do data binding podem ser declaradas aqui -->
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/textViewPapeis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Papéis do jogo aparecerão aqui"
+            android:textSize="18sp"
+            android:textColor="#000000" />
+    </FrameLayout>
+</layout>

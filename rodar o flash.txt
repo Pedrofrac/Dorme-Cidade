@@ -1,0 +1,8 @@
+Abrir o PowerShell
+
+Ir até a pasta do projeto:
+
+cd C:\Users\pedro\AndroidStudioProjects\dormecidade\servidor
+$env:FLASK_APP = "app.py"
+
+flask run --host=0.0.0.0

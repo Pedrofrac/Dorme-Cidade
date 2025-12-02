@@ -1,0 +1,33 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+    // Use alias do libs.versions.toml para consistência
+    // Certifique-se que 'agp' em [versions] no TOML está como "8.3.2" (ou a versão desejada)
+    // e 'android-application' em [plugins] no TOML aponta para essa versão de AGP.
+    alias(libs.plugins.android.application) apply false
+
+    // Certifique-se que 'kotlin' em [versions] no TOML está como "2.1.0" (ou a versão desejada)
+    // e 'kotlin-android' em [plugins] no TOML aponta para essa versão do Kotlin.
+    alias(libs.plugins.kotlin.android) apply false
+
+    // Para o plugin safe-args, se você o gerencia via TOML:
+    // 1. Em [versions] no TOML: navigationSafeargs = "2.7.7"
+    // 2. Em [plugins] no TOML: androidx-navigation-safeargs-kotlin = { id = "androidx.navigation.safeargs.kotlin", version.ref = "navigationSafeargs" }
+    // Então, descomente a linha abaixo:
+    // alias(libs.plugins.androidx.navigation.safeargs.kotlin) apply false
+
+    // Para o plugin google-services, se você o gerencia via TOML:
+    // 1. Em [versions] no TOML: googleGmsGoogleServices = "4.4.1" (ou mais recente, ex: "4.4.2")
+    // 2. Em [plugins] no TOML: google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+    // Então, descomente a linha abaixo:
+    // alias(libs.plugins.google.gms.google.services) apply false
+
+    // Se preferir NÃO gerenciar os plugins safe-args e google-services via TOML no nível do projeto,
+    // você pode declará-los manualmente aqui, mas garanta que as versões sejam consistentes.
+    // Exemplo manual (se não usar alias do TOML para estes no nível do PROJETO):
+    id 'androidx.navigation.safeargs.kotlin' version '2.7.7' apply false
+    id 'com.google.gms.google-services' version '4.4.1' apply false // Verifique a última versão compatível
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}

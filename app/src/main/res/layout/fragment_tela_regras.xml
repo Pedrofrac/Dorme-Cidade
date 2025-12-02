@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="#121212">
+
+    <TextView
+        android:id="@+id/textoRegras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:text="Cada jogador receberá um papel secreto: assassino, vítima, médico ou vidente.\n\nRodadas:\n1. Jogadores fazem suas ações secretas.\n2. O jogo informa se alguém morreu.\n3. Todos votam secretamente para eliminar alguém.\n\nObjetivo:\n- Assassinos vencem se restarem só eles. Eles não saberam quem são outros assassinos porém assassinos n podem ser mortos (apenas na votação).\n- Os demais vencem se todos assassinos forem eliminados." />
+</ScrollView>

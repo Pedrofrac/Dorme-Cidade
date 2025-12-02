@@ -1,0 +1,75 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    id 'androidx.navigation.safeargs.kotlin'
+    id 'com.google.gms.google-services'
+    id 'kotlin-parcelize'
+}
+
+android {
+    namespace 'com.example.dormecidade'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.example.dormecidade'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        viewBinding true
+        dataBinding true // n teire isso estou usando
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8' // <<< ALTERAÇÃO APLICADA AQUI
+    }
+}
+
+dependencies {
+    // Kotlin
+    // implementation libs.kotlin.stdlib
+
+    // AndroidX Core
+    implementation libs.androidx.core.ktx
+
+    // AndroidX UI & AppCompat
+    implementation libs.androidx.appcompat
+    implementation libs.google.material
+    implementation libs.androidx.constraintlayout
+
+    // Navigation
+    implementation libs.androidx.navigation.fragment.ktx
+    implementation libs.androidx.navigation.ui.ktx
+
+    // Retrofit & OkHttp & Coroutines
+    implementation libs.squareup.retrofit
+    implementation libs.squareup.retrofit.converter.gson
+    implementation libs.jetbrains.kotlinx.coroutines.android
+    implementation libs.squareup.okhttp
+    implementation libs.squareup.okhttp.logging.interceptor
+
+    // SharedPreferences (Preference)
+    implementation libs.androidx.preference.ktx
+
+    // Lifecycle
+    implementation libs.androidx.lifecycle.runtime.ktx
+    implementation libs.androidx.lifecycle.viewmodel.ktx
+    implementation libs.androidx.lifecycle.livedata.ktx
+
+    // Testes
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+
+    // Firebase Firestore (Exemplo)
+    // implementation libs.firebase.firestore
+}

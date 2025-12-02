@@ -1,0 +1,30 @@
+package com.example.dormecidade.network
+
+import retrofit2.http.
+import retrofit2.Response
+
+data class RequisicaoSimples(val nome_criador String)
+data class RequisicaoEntrar(val codigo_sala String, val nome_jogador String)
+data class RespostaCriar(val codigo String)
+data class RespostaSimples(val sucesso Boolean, val mensagem String)
+
+interface ApiService {
+
+    @POST(criar_sala)
+    suspend fun criarSala(@Body corpo RequisicaoSimples) ResponseRespostaCriar
+
+    @POST(entrar_sala)
+    suspend fun entrarSala(@Body corpo RequisicaoEntrar) ResponseRespostaSimples
+
+    @POST(sortear_papeis)
+    suspend fun sortearPapeis(@Body corpo MapString, String) ResponseRespostaSimples
+
+    @POST(acao)
+    suspend fun enviarAcao(@Body corpo MapString, String) ResponseRespostaSimples
+
+    @POST(avancar)
+    suspend fun avancarRodada(@Body corpo MapString, String) ResponseRespostaSimples
+
+    @GET(estado_sala)
+    suspend fun estadoSala(@Query(codigo_sala) codigo String) ResponseMapString, Any
+}

@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">dormecidade</string>
+
+    <!-- FragmentSalaCriada -->
+    <string name="sortear_papeis_e_iniciar_jogo">Sortear Papéis e Iniciar</string>
+    <string name="criando_sala">Criando sala...</string>
+    <string name="sala_codigo">Sala: %1$s</string> <!-- %1$s será substituído pelo código da sala -->
+    <string name="aguardando_inicio">Aguardando início...</string>
+    <string name="aguardando_info_sala">Aguardando informações da sala...</string>
+
+    <string name="codigo_da_sala">Código da Sala: %1$s</string>
+    <string name="aguardando_jogadores_contagem">Jogadores: %1$d. Aguardando...</string> <!-- %1$d para número -->
+    <string name="falha_obter_codigo_sala">Falha ao obter código da sala.</string>
+    <string name="erro_criar_sala">Erro ao criar sala.</string>
+    <string name="erro_conexao">Erro de conexão.</string>
+    <string name="erro_conexao_msg">Erro de conexão: %1$s</string>
+
+    <string name="min_jogadores_para_iniciar">Mínimo de %1$d jogadores para iniciar.</string>
+    <string name="min_um_assassino">Deve haver pelo menos 1 assassino.</string>
+    <string name="min_tres_para_medico">Médico requer pelo menos 3 jogadores.</string>
+    <string name="min_quatro_para_vidente">Vidente requer pelo menos 4 jogadores.</string>
+    <string name="papeis_excedem_jogadores">A soma dos papéis especiais não pode exceder o número de jogadores.</string>
+    <string name="min_uma_vitima_com_assassino">Se há assassino(s), deve haver pelo menos 1 vítima.</string>
+    <string name="config_papeis_invalida_vitimas_negativas">Configuração de papéis inválida (vítimas negativas).</string>
+
+    <string name="erro_backend_msg">Erro do servidor: %1$s</string>
+    <string name="sala_nao_encontrada">Sala não encontrada</string>
+    <string name="sala_nao_existe_mais">Esta sala não existe mais ou foi fechada.</string>
+    <string name="jogadores_conectados_lista">Jogadores (%1$d):\n%2$s</string> <!-- %1$d para número, %2$s para a lista de nomes -->
+    <string name="aguardando_outros_jogadores">Aguardando outros jogadores...</string>
+
+    <string name="jogo_em_andamento_codigo">Jogo em Andamento (Sala: %1$s)</string>
+    <string name="jogo_ja_comecou_contagem">O jogo já começou com %1$d jogadores.</string>
+    <string name="voce_nao_esta_na_sala_jogo_iniciado">Você não está nesta sala ou o jogo já foi iniciado sem você.</string>
+    <string name="jogo_encerrado">Jogo Encerrado</string>
+    <string name="jogo_ja_terminou">Este jogo já terminou.</string>
+    <string name="estado_sala_status">Estado: %1$s</string>
+    <string name="carregando">Carregando...</string>
+    <string name="falha_atualizar_dados_sala">Falha ao atualizar dados da sala.</string>
+
+    <string name="papeis_sorteados_iniciando">Papéis sorteados! Iniciando o jogo...</string>
+    <string name="erro_iniciar_jogo_apos_sorteio">Erro ao iniciar o jogo após o sorteio. Tente novamente.</string>
+    <string name="falha_sortear_papeis">Falha ao sortear os papéis.</string>
+    <string name="erro_conexao_sortear_papeis">Erro de conexão ao sortear papéis: %1$s</string>
+
+    <string name="titulo_fechar_sala">Fechar Sala</string>
+    <string name="msg_confirmar_fechar_sala">Tem certeza que deseja fechar esta sala? Todos os jogadores serão desconectados.</string>
+    <string name="sim_fechar">Sim, fechar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="sala_fechada_sucesso">Sala fechada com sucesso.</string>
+    <string name="falha_fechar_sala_api">Falha ao fechar a sala (API).</string>
+    <string name="erro_conexao_fechar_sala">Erro de conexão ao tentar fechar a sala.</string>
+
+
+    <string name="nenhum_disponivel">Nenhum disponível</string>
+    <string name="erro_entrar_jogo_em_andamento">Não é possível entrar, o jogo já está em andamento.</string>
+    <string name="falha_fechar_sala_tente_novamente">Falha ao fechar a sala. Tente novamente.</string>
+    <!-- Adicione outras strings que você usa no seu app -->
+
+</resources>

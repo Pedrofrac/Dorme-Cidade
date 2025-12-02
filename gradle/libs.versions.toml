@@ -1,0 +1,116 @@
+# gradle/libs.versions.toml
+[versions]
+# Verifique a compatibilidade AGP-Kotlin aqui:
+# https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin
+# Para Kotlin 2.1.0, AGP 7.3.1-8.7.2 é listado. AGP 8.3.2 é uma escolha comum e estável.
+agp = "8.3.2"                   # ATUALIZADO para melhor compatibilidade com Kotlin 2.1.0 e Java 17
+kotlin = "2.1.0"                # ATUALIZADO para a versão desejada
+
+# --- AndroidX & Google Libraries ---
+coreKtx = "1.13.1"                # androidx.core:core-ktx (atualizado para versão mais recente)
+appcompat = "1.6.1"               # androidx.appcompat:appcompat
+material = "1.12.0"               # com.google.android.material:material
+constraintlayout = "2.1.4"        # androidx.constraintlayout:constraintlayout
+lifecycle = "2.8.0"               # androidx.lifecycle (para runtime, viewmodel, livedata)
+navigation = "2.7.7"              # androidx.navigation (para fragment, ui)
+preferenceKtx = "1.2.1"           # androidx.preference:preference-ktx
+
+# --- Testes ---
+junit = "4.13.2"                  # junit:junit
+androidxJunit = "1.1.5"           # androidx.test.ext:junit (nome da ref: junitVersion -> androidxJunit)
+espressoCore = "3.5.1"            # androidx.test.espresso:espresso-core
+
+# --- Networking ---
+retrofit = "2.11.0"               # com.squareup.retrofit2:retrofit & converter-gson (verifique a última estável)
+okhttp = "4.12.0"                 # com.squareup.okhttp3:okhttp & logging-interceptor (verifique a última estável)
+coroutines = "1.8.0"              # org.jetbrains.kotlinx:kotlinx-coroutines-android (verifique compatibilidade com Kotlin 2.1.0)
+
+# --- Google Services / Firebase ---
+googleGmsGoogleServices = "4.4.2" # com.google.gms:google-services (plugin)
+firebaseFirestore = "25.1.4"      # MANTIDO - Verifique se é a versão mais recente/desejada se estiver usando
+
+# --- Compose (se você for usar, descomente e verifique as versões) ---
+# activityCompose = "1.9.0"         # androidx.activity:activity-compose
+# composeBom = "2024.06.00"         # androidx.compose:compose-bom
+# composeCompiler = "1.5.14"         # Associado ao Kotlin 2.1.0 - Verifique a versão correta do plugin Compose
+
+[libraries]
+# AndroidX Core
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+
+# AndroidX UI & AppCompat
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+# AndroidX Navigation
+androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation" }
+androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
+
+# AndroidX Lifecycle
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "lifecycle" }
+
+# AndroidX Preferences
+androidx-preference-ktx = { group = "androidx.preference", name = "preference-ktx", version.ref = "preferenceKtx" }
+
+# Networking
+squareup-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+squareup-retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
+jetbrains-kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+squareup-okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+squareup-okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+
+# Testes
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" } # Nome da ref corrigido
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+# Firebase
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore", version.ref = "firebaseFirestore" } # Se estiver usando
+
+# --- Compose (se você for usar, descomente) ---
+# androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+# androidx-compose-bom = { platform(group = "androidx.compose", name = "compose-bom", version.ref = "composeBom") } # Importante: usar platform() para BoM
+# androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+# androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+# androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" } # Para debugImplementation
+# androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+# androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+# androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" } # Para debugImplementation
+# androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" } # Para debugImplementation
+
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+
+# Se você estiver usando o plugin Kotlin Kapt (para Dagger, Hilt, Room, etc.):
+# kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+
+# Se você estiver usando o plugin Kotlin Serialization:
+# kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+# Se você estiver usando o plugin Parcelize:
+# kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
+
+# Se você estiver usando o plugin do Compose (para o compilador do Compose):
+# ATENÇÃO: A versão do plugin do compilador do Compose está fortemente ligada à versão do Kotlin.
+# Verifique a tabela de compatibilidade: https://developer.android.com/jetpack/androidx/releases/compose-kotlin
+# Para Kotlin 2.1.0, a versão do compilador Compose seria algo como "1.5.14" (verifique a versão exata)
+# Não há um alias direto para o plugin do compilador compose na sua seção [versions] original,
+# então você precisaria adicionar `composeCompiler = "1.5.14"` (ou a versão correta) em `[versions]`
+# e então referenciá-lo aqui, ou usar a versão do Kotlin diretamente se for compatível.
+# A forma mais comum é declarar a versão do compilador separadamente em [versions].
+# Exemplo (assumindo que você adicionou `composeCompiler = "1.5.14"` em [versions]):
+# kotlin-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "composeCompiler" }
+# Ou, se a versão do plugin for a mesma do Kotlin (o que nem sempre é o caso para o plugin Compose):
+# kotlin-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
+# Se você estiver usando Safe Args para Navigation:
+# androidx-navigation-safeargs-kotlin = { id = "androidx.navigation.safeargs.kotlin", version.ref = "navigation" }
+
+# Se você estiver usando Hilt:
+# hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" } # Adicione "hilt" em [versions]

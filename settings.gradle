@@ -1,0 +1,20 @@
+// settings.gradle
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal() // Adicionado para cobrir mais casos de plugins
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Se você usar bibliotecas de outros repositórios como JitPack, adicione-os aqui. Ex:
+        // maven { url 'https://jitpack.io' }
+    }
+}
+rootProject.name = "dormecidade" // Mantive o nome do seu projeto
+include ':app'

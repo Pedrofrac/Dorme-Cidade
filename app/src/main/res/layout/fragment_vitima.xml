@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:fillViewport="true"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:id="@+id/textViewVitimaInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Você é a Vítima"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textAlignment="center"/>
+
+        <TextView
+            android:id="@+id/textViewVitimaInstrucoes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Seu objetivo é sobreviver. O Médico pode tentar te salvar!"
+            android:textColor="#E0E0E0"
+            android:textSize="16sp"
+            android:textAlignment="center"/>
+
+        <!-- Os elementos abaixo são para uma AÇÃO DA VÍTIMA -->
+        <!-- Se a vítima não tem ação (ex: salvar alguém), remova o Spinner e o Button -->
+        <!-- Se a vítima TEM uma ação, ajuste o texto e os IDs conforme necessário -->
+        <TextView
+            android:id="@+id/textViewAcaoVitimaTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Escolha alguém para salvar (se você fosse o Médico):"
+            android:visibility="gone"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerJogadoresAcaoVitima"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#424242"
+            android:spinnerMode="dropdown"
+            android:visibility="gone"
+            android:popupBackground="#333333" />
+
+        <Button
+            android:id="@+id/buttonConfirmarAcaoVitima"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Salvar Jogador"
+            android:visibility="gone"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E88E5"
+            android:layout_marginTop="16dp" />
+
+    </LinearLayout>
+</ScrollView>

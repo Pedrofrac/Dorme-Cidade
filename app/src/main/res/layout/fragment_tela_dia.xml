@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#121212"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/textTituloDia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="É Dia!"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="24dp"/>
+
+    <TextView
+        android:id="@+id/textMensagemNarradorDia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="O sol nasceu. A cidade acorda para descobrir quem morreu na noite passada..."
+        android:textSize="18sp"
+        android:textColor="#E0E0E0"
+        android:textAlignment="center"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/textMortosNoite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Vítimas da noite: Ninguém"
+        android:textSize="16sp"
+        android:textColor="#FFEB3B"
+        android:textAlignment="center"
+        android:layout_marginBottom="24dp"/>
+
+    <TextView
+        android:id="@+id/textTempoRestanteDia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Aguarde a votação..."
+        android:textColor="#CCCCCC"
+        android:textSize="14sp"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>

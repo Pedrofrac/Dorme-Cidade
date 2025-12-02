@@ -1,0 +1,458 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/telaInicialFragment">
+
+    <fragment
+        android:id="@+id/telaInicialFragment"
+        android:name="com.example.dormecidade.tela.TelaInicialFragment"
+        android:label="Tela Inicial"
+        tools:layout="@layout/fragment_tela_inicial">
+        <action
+            android:id="@+id/acaoTelaInicialParaTelaNome"
+            app:destination="@id/telaNomeFragment" />
+        <action
+            android:id="@+id/acaoTelaInicialParaTelaRegras"
+            app:destination="@id/telaRegrasFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/telaNomeFragment"
+        android:name="com.example.dormecidade.tela.TelaNomeFragment"
+        android:label="Tela Nome"
+        tools:layout="@layout/fragment_tela_nome">
+        <action
+            android:id="@+id/acaoTelaNomeParaEscolherModo"
+            app:destination="@id/telaEscolherModoFragment">
+            <argument
+                android:name="nomeJogador"
+                app:argType="string" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/telaRegrasFragment"
+        android:name="com.example.dormecidade.tela.TelaRegrasFragment"
+        android:label="Regras do Jogo"
+        tools:layout="@layout/fragment_tela_regras" />
+
+    <fragment
+        android:id="@+id/telaEscolherModoFragment"
+        android:name="com.example.dormecidade.tela.TelaEscolherModoFragment"
+        android:label="Escolher Modo"
+        tools:layout="@layout/fragment_tela_escolher_modo">
+        <argument
+            android:name="nomeJogador"
+            app:argType="string" />
+        <action
+            android:id="@+id/acaoEscolherModoParaCriarSala"
+            app:destination="@id/fragmentSalaCriada">
+            <argument
+                android:name="nomeJogador"
+                app:argType="string" />
+            <argument
+                android:name="souCriador"
+                app:argType="boolean"
+                android:defaultValue="true" />
+            <argument
+                android:name="codigoSala"
+                app:argType="string"
+                app:nullable="true" />
+        </action>
+        <action
+            android:id="@+id/acaoEscolherModoParaEscolherSala"
+            app:destination="@id/telaEscolherSalaFragment">
+            <argument
+                android:name="nomeJogador"
+                app:argType="string" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/telaEscolherSalaFragment"
+        android:name="com.example.dormecidade.tela.TelaEscolherSalaFragment"
+        android:label="Escolher Sala"
+        tools:layout="@layout/fragment_tela_escolher_sala">
+        <argument
+            android:name="nomeJogador"
+            app:argType="string" />
+        <action
+            android:id="@+id/acaoTelaEscolherSalaParaSalaEspera"
+            app:destination="@id/fragmentSalaEspera">
+            <argument
+                android:name="nomeJogador"
+                app:argType="string" />
+            <argument
+                android:name="codigoSala"
+                app:argType="string" />
+            <argument
+                android:name="souCriador"
+                app:argType="boolean"
+                android:defaultValue="false" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragmentSalaCriada"
+        android:name="com.example.dormecidade.tela.FragmentSalaCriada"
+        android:label="Sala Criada"
+        tools:layout="@layout/fragment_sala_criada">
+        <argument
+            android:name="nomeJogador"
+            app:argType="string" />
+        <argument
+            android:name="souCriador"
+            app:argType="boolean" />
+        <argument
+            android:name="codigoSala"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/acaoSalaCriadaParaControladorNoiteDia"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentSalaCriada"
+            app:popUpToInclusive="true">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="nomeJogador" app:argType="string"/>
+            <argument
+                android:name="papelJogador"
+                app:argType="string"
+                app:nullable="true" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragmentSalaEspera"
+        android:name="com.example.dormecidade.tela.FragmentSalaEspera"
+        android:label="Sala de Espera"
+        tools:layout="@layout/fragment_sala_espera">
+        <argument
+            android:name="nomeJogador"
+            app:argType="string" />
+        <argument
+            android:name="codigoSala"
+            app:argType="string" />
+        <argument
+            android:name="souCriador"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/acaoSalaEsperaParaControladorNoiteDia"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentSalaEspera"
+            app:popUpToInclusive="true">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="nomeJogador" app:argType="string"/>
+            <argument
+                android:name="papelJogador"
+                app:argType="string"
+                app:nullable="true" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragmentControladorNoiteDia"
+        android:name="com.example.dormecidade.tela.FragmentControladorNoiteDia"
+        android:label="Controlador de Fases"
+        tools:layout="@layout/fragment_controlador_noite_dia">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <argument
+            android:name="papelJogador"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/acaoControladorParaAssassino"
+            app:destination="@id/assassinoFragment" />
+        <action
+            android:id="@+id/acaoControladorParaMedico"
+            app:destination="@id/medicoFragment" />
+        <action
+            android:id="@+id/acaoControladorParaVidente"
+            app:destination="@id/videnteFragment" />
+        <action
+            android:id="@+id/acaoControladorParaVitima"
+            app:destination="@id/vitimaFragment" />
+        <action
+            android:id="@+id/acaoControladorParaTelaJogo"
+            app:destination="@id/telaJogoFragment">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="nomeJogador" app:argType="string"/>
+            <argument
+                android:name="papelJogador"
+                app:argType="string"
+                app:nullable="true"/>
+        </action>
+        <action
+            android:id="@+id/acaoControladorParaTelaDia"
+            app:destination="@id/telaDiaFragment">
+            <argument android:name="mensagemNarrador" app:argType="string" />
+            <argument android:name="ultimosMortos" app:argType="string[]" app:nullable="true"/>
+        </action>
+        <action
+            android:id="@+id/acaoControladorParaVotacao"
+            app:destination="@id/votacaoFragment" />
+        <action
+            android:id="@+id/acaoControladorParaResultado"
+            app:destination="@id/resultadoFragment">
+            <argument
+                android:name="eliminado"
+                app:argType="string"
+                app:nullable="true"/>
+        </action>
+        <action
+            android:id="@+id/acaoControladorParaResultadoFinal"
+            app:destination="@id/fragmentResultadoFinal">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="mensagemResultado" app:argType="string" app:nullable="true" android:defaultValue="O jogo acabou!"/>
+        </action>
+        <action
+            android:id="@+id/acaoControladorParaResultadoMorte"
+            app:destination="@id/resultadoMorteFragment">
+            <argument
+                android:name="nomeMorto"
+                app:argType="string"
+                app:nullable="true"/>
+        </action>
+        <action
+            android:id="@+id/acaoControladorParaTelaMorte"
+            app:destination="@id/telaMorteFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true">
+            <!-- ADICIONADO PARA ADMIN MORTO -->
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="nomeJogador" app:argType="string"/>
+            <argument android:name="isCriador" app:argType="boolean"/>
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/telaJogoFragment"
+        android:name="com.example.dormecidade.tela.TelaJogoFragment"
+        android:label="Tela do Jogo"
+        tools:layout="@layout/fragment_tela_jogo">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <argument
+            android:name="papelJogador"
+            app:argType="string"
+            app:nullable="true"/>
+        <action
+            android:id="@+id/acaoTelaJogoParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/telaDiaFragment"
+        android:name="com.example.dormecidade.tela.TelaDiaFragment"
+        android:label="Tela do Dia"
+        tools:layout="@layout/fragment_tela_dia">
+        <argument
+            android:name="mensagemNarrador"
+            app:argType="string" />
+        <argument
+            android:name="ultimosMortos"
+            app:argType="string[]"
+            app:nullable="true" />
+        <action
+            android:id="@+id/acaoTelaDiaParaVotacao"
+            app:destination="@id/votacaoFragment"/>
+        <action
+            android:id="@+id/acaoTelaDiaParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/assassinoFragment"
+        android:name="com.example.dormecidade.tela.AssassinoFragment"
+        android:label="Assassino"
+        tools:layout="@layout/fragment_assassino">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <action
+            android:id="@+id/acaoAssassinoParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicoFragment"
+        android:name="com.example.dormecidade.ui.fragmentos.MedicoFragment"
+        android:label="Médico"
+        tools:layout="@layout/fragment_medico">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <action
+            android:id="@+id/acaoMedicoParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/videnteFragment"
+        android:name="com.example.dormecidade.tela.VidenteFragment"
+        android:label="Vidente"
+        tools:layout="@layout/fragment_vidente">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <action
+            android:id="@+id/acaoVidenteParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/vitimaFragment"
+        android:name="com.example.dormecidade.tela.VitimaFragment"
+        android:label="Vítima"
+        tools:layout="@layout/fragment_vitima">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <action
+            android:id="@+id/acaoVitimaParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/votacaoFragment"
+        android:name="com.example.dormecidade.tela.VotacaoFragment"
+        android:label="Votação"
+        tools:layout="@layout/fragment_votacao">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <action
+            android:id="@+id/acaoVotacaoParaResultado"
+            app:destination="@id/resultadoFragment">
+            <argument
+                android:name="eliminado"
+                app:argType="string"
+                app:nullable="true"/>
+        </action>
+        <action
+            android:id="@+id/acaoVotacaoParaResultadoFinal"
+            app:destination="@id/fragmentResultadoFinal">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="mensagemResultado" app:argType="string" app:nullable="true" android:defaultValue="O jogo acabou após a votação!"/>
+        </action>
+        <action
+            android:id="@+id/acaoVotacaoParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultadoFragment"
+        android:name="com.example.dormecidade.tela.ResultadoFragment"
+        android:label="Resultado da Rodada"
+        tools:layout="@layout/fragment_resultado">
+        <argument
+            android:name="eliminado"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/acaoResultadoParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/acaoResultadoParaResultadoFinal"
+            app:destination="@id/fragmentResultadoFinal">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="mensagemResultado" app:argType="string" app:nullable="true"/>
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragmentResultadosRodada"
+        android:name="com.example.dormecidade.tela.ResultadosRodadaFragment"
+        android:label="Resultados da Rodada Detalhado"
+        tools:layout="@layout/fragment_resultados_rodada">
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <action
+            android:id="@+id/acaoResultadosRodadaParaControladorNoiteDia"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/acaoResultadosRodadaParaResultadoFinal"
+            app:destination="@id/fragmentResultadoFinal">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="mensagemResultado" app:argType="string" app:nullable="true" android:defaultValue="O jogo terminou!"/>
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultadoMorteFragment"
+        android:name="com.example.dormecidade.tela.ResultadoMorteFragment"
+        android:label="Resultado da Morte"
+        tools:layout="@layout/fragment_resultado_morte">
+        <argument
+            android:name="nomeMorto"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/acaoResultadoMorteParaControlador"
+            app:destination="@id/fragmentControladorNoiteDia"
+            app:popUpTo="@id/fragmentControladorNoiteDia"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/acaoResultadoMorteParaResultadoFinal"
+            app:destination="@id/fragmentResultadoFinal">
+            <argument android:name="codigoSala" app:argType="string"/>
+            <argument android:name="mensagemResultado" app:argType="string" app:nullable="true"/>
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragmentResultadoFinal"
+        android:name="com.example.dormecidade.tela.ResultadoFinalFragment"
+        android:label="Resultado Final"
+        tools:layout="@layout/fragment_resultado_final">
+        <argument
+            android:name="codigoSala"
+            app:argType="string" />
+        <argument
+            android:name="mensagemResultado"
+            app:argType="string"
+            android:defaultValue="O jogo acabou!"
+            app:nullable="true" />
+        <action
+            android:id="@+id/acaoResultadoFinalParaTelaInicial"
+            app:destination="@id/telaInicialFragment"
+            app:popUpTo="@id/telaInicialFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/telaMorteFragment"
+        android:name="com.example.dormecidade.tela.TelaMorteFragment"
+        android:label="Tela de Morte"
+        tools:layout="@layout/fragment_tela_morte">
+        <!-- ADICIONADO PARA ADMIN MORTO -->
+        <argument android:name="codigoSala" app:argType="string"/>
+        <argument android:name="nomeJogador" app:argType="string"/>
+        <argument android:name="isCriador" app:argType="boolean"/>
+        <action
+            android:id="@+id/acaoTelaMorteParaTelaInicial"
+            app:destination="@id/telaInicialFragment"
+            app:popUpTo="@id/telaInicialFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/acaoTelaMorteParaResultadoFinal"
+            app:destination="@id/fragmentResultadoFinal"
+            app:popUpTo="@id/telaMorteFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+</navigation>

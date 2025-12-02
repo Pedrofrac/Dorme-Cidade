@@ -1,0 +1,23 @@
+# Arquivos de Build e Cache do Gradle/Android Studio
+# (Estes estavam causando sua lentidão)
+/caches
+/daemon
+/jdks
+/native
+/wrapper
+/build
+/.tmp
+/.gradle
+local.properties
+
+# Pastas do IntelliJ e Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Cache do Python
+__pycache__/
+
+# Outros arquivos de ambiente
+.DS_Store
